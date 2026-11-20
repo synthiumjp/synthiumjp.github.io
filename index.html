@@ -582,7 +582,7 @@
   </section>
 
   <section>
-    <p class="section-label">Tool</p>
+    <p class="section-label">Tools</p>
     <div class="tool-block">
       <p class="tool-block-title">Validity screening for LLM confidence signals</p>
       <p class="tool-block-desc">
@@ -615,6 +615,23 @@
         <a href="https://huggingface.co/synthiumjp/competence-gate-qwen3.5-4b" target="_blank" rel="noopener">Model</a>
         <a href="https://zenodo.org/records/20436841" target="_blank" rel="noopener">PT-CSFT paper</a>
         <a href="https://arxiv.org/abs/2604.22215" target="_blank" rel="noopener">Saturation paper</a>
+      </div>
+    </div>
+
+    <div class="tool-block">
+      <p class="tool-block-title">sourcedrecall — local memory for AI coding agents</p>
+      <p class="tool-block-desc">
+        A Claude Code plugin that keeps the record an agent's own notes are written from: your messages in your own words, with dates, and what happened in each coding session (commands run, what failed, what fixed it, why something was decided). No language model writes or searches the memory. A grammar parser decides what is stored and which later message replaced an earlier fact, and small models running on your CPU find the right passages. It needs no API key, works with any model, and keeps everything as plain files on your machine. Builds on the retrieval design of the Resonance Gate.
+      </p>
+      <p class="tool-block-desc">
+        <strong style="font-size:0.8rem; letter-spacing:0.03em;">What it does and doesn't do.</strong>
+        On 136 pre-registered, held-out questions about past coding sessions in 10 public repositories, it answered 72.1% against 56.6% for a simulation of Claude Code's own memory, and 80.9% with the two together. It is not better than a plain search over the same session passages (72.1% against 74.3%): the gain comes from keeping and searching the sessions at all. On personal facts in long chats (LoCoMo), Claude Code's memory does better (76.6% against 65.6%). It finds a session holding the answer in its top five on 98.8% of LongMemEval-S questions. Every number, with the commands to rerun it, is in the repository.
+      </p>
+      <pre class="tool-block-install">/plugin marketplace add synthiumjp/sourcedrecall
+/plugin install sourcedrecall@sourcedrecall</pre>
+      <div class="tool-block-links">
+        <a href="https://github.com/synthiumjp/sourcedrecall" target="_blank" rel="noopener">Code</a>
+        <a href="https://doi.org/10.5281/zenodo.21446859" target="_blank" rel="noopener">Resonance Gate paper</a>
       </div>
     </div>
   </section>
