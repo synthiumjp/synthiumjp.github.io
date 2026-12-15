@@ -549,7 +549,10 @@
     <h1 class="name">Jon-Paul Cacioli</h1>
     <p class="tagline">Measurement theory for language models</p>
     <p class="bio">
-      I apply the formal tools psychology spent a century developing. Signal detection theory, psychophysics, psychometric validity. The question is what language models represent, and how to evaluate them rigorously. My work has shown that accuracy and metacognitive sensitivity rank opposite at the frontier. That LLM confidence falls into three distinct monitoring-control profiles, consistent with the Nelson and Narens architecture. That confidence signals require validity screening before they can be interpreted.
+      I apply psychology's measurement methods (signal detection theory, psychophysics, psychometric validity) to language models: what they represent, and how to tell when an evaluation can be trusted. My work checks whether a model's confidence signal is interpretable before it is used, measures how much information that signal carries, and detects the real change between model versions that aggregate scores hide.
+    </p>
+    <p class="bio" style="margin-top:0.75rem;">
+      A second thread uses child-scale language models to test theories of word learning, and a third returns to where this began: computational models of binocular rivalry. Studies are pre-registered where applicable and released openly, and I publish corrections when the evidence changes.
     </p>
     <p class="bio-affil">Independent researcher, Melbourne.</p>
     <nav class="links">
@@ -561,27 +564,109 @@
       <a href="https://x.com/synthium_jp" target="_blank" rel="noopener">X</a>
       <a href="javascript:void(0)" onclick="window.location='mai'+'lto:'+'synthium'+'@'+'hotmail.com'">Email</a>
     </nav>
+    <nav class="links" style="margin-top:0.9rem;">
+      <a href="#publications">Peer-reviewed</a>
+      <a href="#tools">Tools</a>
+      <a href="#preprints">Preprints</a>
+      <a href="#background">Background</a>
+    </nav>
+    <div class="tool-callout" style="margin:1.5rem 0 0 0;">
+      <p class="tool-callout-label">Recognition</p>
+      <p class="tool-callout-title">13th of 1,780 &nbsp;·&nbsp; ADIA Lab Structural Break Challenge (Real-Time), CrunchDAO, 2026</p>
+      <p class="tool-callout-desc">Top 1% in an international machine-learning competition on detecting structural breaks in streaming time series, scored in real time. First machine-learning competition entered. The entry carried over methods from this research programme: per-series reliable-change calibration and unequal-variance detector combination.</p>
+      <div class="tool-callout-links">
+        <a href="https://hub.crunchdao.com/competitions/structural-break-real-time" target="_blank" rel="noopener">Competition</a>
+      </div>
+    </div>
   </header>
 
-  <section>
-    <p class="section-label">Research</p>
-    <div class="research-text">
-      <p>
-        Psychophysics spent a century developing rigorous methods for characterising noisy decision-making systems. Signal detection theory. Weber's Law. Metacognitive monitoring. Rivalry dynamics. These frameworks were built for minds. They turn out to be equally revealing about machines.
-      </p>
-      <p>
-        Applied to language models, they expose dissociations invisible to standard metrics. Accuracy and metacognitive sensitivity rank in opposite directions. Confidence signals that appear well-calibrated fail basic validity screening. Representational geometry reproduces the structure of biological magnitude systems but not the noise. These are measurement problems, and they require measurement theory.
-      </p>
-      <p>
-        A parallel thread uses child-scale language models as experimental tools, testing formal theories of word learning, inductive bias, and referential pragmatics against pre-registered boundary conditions.
-      </p>
-      <p>
-        Across both programmes, one question recurs. What does the model actually represent, and how would we know?
-      </p>
-    </div>
+  <section id="publications">
+    <p class="section-label">Peer-reviewed &amp; under review</p>
+    <ul class="paper-list">
+
+        <li class="paper">
+          <details>
+            <summary>
+              <div class="paper-summary-row">
+                <span class="paper-chevron">▸</span>
+                <div class="paper-summary-body">
+                  <p class="paper-title">
+                    When Does a Contrast Increment Mimic Attention in Binocular Rivalry? When It Tracks the Percept
+                    <span class="status-badge status-review">Under review</span>
+                  </p>
+                  <p class="paper-meta">Submitted to <em>Vision Research</em> &nbsp;·&nbsp; 2026</p>
+                  <p class="paper-oneline">A contrast increment delivered only while the attended grating is seen lengthens the competing percept; delivered throughout, it shortens it. A candidate explanation of why attention need not shorten the unattended percept.</p>
+                </div>
+              </div>
+            </summary>
+            <div class="paper-expand">
+              <p class="paper-desc">
+                Raising the contrast of one of two rivalling gratings shortens the other grating's dominance (Levelt's second proposition). Attending to one grating, or raising its contrast only while it is seen, appears not to (Chong, Tadin, &amp; Blake, 2005). A proposed explanation is timing: attention acts only while its target is dominant. We tested this in a published model of attention and rivalry (Li et al., 2017) and in two canonical rate models. Delivered only while the attended grating was dominant, an increment lengthened the competitor, including its typical episodes; delivered throughout, it shortened it. A bias applied to the model's attention layer behaved the same way. A kernel estimated from baseline noise, as in reverse correlation, predicted continuous increments and the time course of brief pulses but, given the gate's average timing, predicted no lengthening, and replaying each trial's own unperturbed dominance schedule lost most of the lengthening. In Li et al.'s model, a percept-contingent modulation could not be replaced by its average timing. Where successive durations were nearly as weakly correlated as observers', the gate still lengthened the competitor, but less, and not in a simulated observer's reports; with Chong et al.'s report-contingent timing, calibrated to their attended effect, the competitor's reported dominance lengthened by about 2% to 3% in every model. The results offer a candidate explanation of why attention need not shorten the unattended percept, and predict a small lengthening that should be largest where successive durations are most correlated.
+              </p>
+            </div>
+          </details>
+        </li>
+
+        <li class="paper">
+          <details>
+            <summary>
+              <div class="paper-summary-row">
+                <span class="paper-chevron">▸</span>
+                <div class="paper-summary-body">
+                  <p class="paper-title">
+                    Repetition Without Exclusivity: Scale Sensitivity of Referential Mechanisms in Child-Scale Language Models
+                    <span class="status-badge status-published">Published</span>
+                  </p>
+                  <p class="paper-meta"><a href="https://aclanthology.org/2026.babylm-main.19/" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none;">Second BabyLM Workshop @ EMNLP 2026</a> &nbsp;·&nbsp; pp. 240–249 &nbsp;·&nbsp; arXiv:2603.13696</p>
+                  <p class="paper-oneline">First systematic evaluation of mutual exclusivity in text-only language models. All 45 models show anti-ME repetition priming, attenuating with scale but never reversing.</p>
+                </div>
+              </div>
+            </summary>
+            <div class="paper-expand">
+              <p class="paper-desc">
+                First systematic evaluation of mutual exclusivity (ME) — the bias to map novel words to novel referents — in text-only language models trained on child-directed speech. ME is operationalised as referential suppression, and 45 GPT-2 models (2.9M–33.5M parameters; 5–20 epochs on AO-CHILDES; 5 seeds) are trained on a pre-registered ME battery. Across all 9 cells of the grid, models show robust anti-ME repetition priming — the opposite of ME — in 85–100% of items (all p &lt; 2.5 × 10⁻¹³), attenuating with improved language modelling (Spearman ρ = −0.533) but never crossing zero. A positive control on pretrained GPT-2 (124M–1.5B) shows the same priming, attenuating with scale but never reversing into significant ME, and the dissociation also holds on a size-matched non-CDS corpus (WikiText). A context-dependence diagnostic further shows that apparent ME-like patterns with nonce tokens reflect embedding similarity, not referential disambiguation. The work connects to the grounded cognition literature, where ME does emerge in visually grounded models, and argues that referential grounding may be a necessary ingredient for ME.
+              </p>
+              <div class="paper-links">
+                <a href="https://aclanthology.org/2026.babylm-main.19/" target="_blank" rel="noopener">ACL Anthology</a>
+                <a href="https://aclanthology.org/2026.babylm-main.19.pdf" target="_blank" rel="noopener">PDF</a>
+                <a href="https://arxiv.org/abs/2603.13696" target="_blank" rel="noopener">arXiv</a>
+                <a href="https://osf.io/zu7af" target="_blank" rel="noopener">OSF pre-registration</a>
+                <a href="https://github.com/synthiumjp/study2-me-eval" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="paper">
+          <details>
+            <summary>
+              <div class="paper-summary-row">
+                <span class="paper-chevron">▸</span>
+                <div class="paper-summary-body">
+                  <p class="paper-title">
+                    Do Structural Priors Help Neural Language Models Learn Grammar? Evidence from Child-Scale Data
+                    <span class="status-badge status-published">Published</span>
+                  </p>
+                  <p class="paper-meta"><a href="https://aclanthology.org/2026.cdl-1.3/" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none;">CDL @ ACL 2026</a> &nbsp;·&nbsp; pp. 15–26 &nbsp;·&nbsp; DOI: <a href="https://doi.org/10.18653/v1/2026.cdl-1.3" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none;">10.18653/v1/2026.cdl-1.3</a></p>
+                  <p class="paper-oneline">Structural priors produce phenomenon-specific effects: filler-gap dependencies improve by 9-13 pp (d = 2.41-2.82) while locally-cued phenomena are damaged regardless of whether the grammar is real or random.</p>
+                </div>
+              </div>
+            </summary>
+            <div class="paper-expand">
+              <p class="paper-desc">
+                Pre-registered evaluation of a neurosymbolic architecture combining BabyBERTa (7.4M parameters) with a differentiable PCFG auxiliary loss derived from Minimalist Grammar, trained on AO-CHILDES (893K sentences). 190 experimental runs spanning 7 constraint strengths, 3 data scales, 5 random seeds, and 3 independent lexicon permutations. Confirmatory hypotheses about overall accuracy and sample efficiency are falsified. However, a random grammar control reveals that linguistically accurate category assignments specifically drive filler-gap gains: real grammar outperforms both a structurally equivalent random grammar and the no-grammar baseline, while both conditions equally damage subject-verb agreement. Structural priors function as targeted interventions rather than global boosters.
+              </p>
+              <div class="paper-links">
+                <a href="https://aclanthology.org/2026.cdl-1.3/" target="_blank" rel="noopener">ACL Anthology</a>
+                <a href="https://aclanthology.org/2026.cdl-1.3.pdf" target="_blank" rel="noopener">PDF</a>
+              </div>
+            </div>
+          </details>
+        </li>
+    </ul>
   </section>
 
-  <section>
+  <section id="tools">
     <p class="section-label">Tools</p>
     <div class="tool-block">
       <p class="tool-block-title">Validity screening for LLM confidence signals</p>
@@ -602,23 +687,6 @@
     </div>
 
     <div class="tool-block">
-      <p class="tool-block-title">Competence Gate — a metacognitive tool-router for Qwen3.5-4B</p>
-      <p class="tool-block-desc">
-        A ~10 MB LoRA adapter that reads the model's internal competence signal to route tool-calls: answer from parametric knowledge, search, or retrieve from local documents. Within-band AUROC 0.868 (VRS-Valid). Beats base-model tool-gating on parametric routing (Δd′ = 0.46, 95% CI [0.01, 0.89]). Reduces privacy leaks (0.22 → 0.10, CI excludes zero). Two dissociated metacognitive signals at different layers: retrieval-appropriateness from layer 1, factual competence from layer 18.
-      </p>
-      <p class="tool-block-desc">
-        <strong style="font-size:0.8rem; letter-spacing:0.03em;">Construct-specificity boundary.</strong>
-        The gate does not improve grounded document QA. On SQuAD 2.0 unanswerables, a parametric-competence signal applied to an evidential-grounding task interferes: it pushes toward answering and suppresses the base model's own abstention. "Knowing when to defer" is not one capability. Parametric competence (do I know this from my weights?) and evidential grounding (does this passage support the answer?) behave as distinct constructs — decoding from different layers and, plausibly, drawing on different information (parameters vs. provided context). A probe validated for one carries no usable signal for the other. The release is scoped accordingly: a competence-gated tool-router with a demonstrated privacy-routing benefit. No grounded-faithfulness claim.
-      </p>
-      <pre class="tool-block-install">git clone https://huggingface.co/synthiumjp/competence-gate-qwen3.5-4b</pre>
-      <div class="tool-block-links">
-        <a href="https://huggingface.co/synthiumjp/competence-gate-qwen3.5-4b" target="_blank" rel="noopener">Model</a>
-        <a href="https://zenodo.org/records/20436841" target="_blank" rel="noopener">PT-CSFT paper</a>
-        <a href="https://arxiv.org/abs/2604.22215" target="_blank" rel="noopener">Saturation paper</a>
-      </div>
-    </div>
-
-    <div class="tool-block">
       <p class="tool-block-title">sourcedrecall — local memory for AI coding agents</p>
       <p class="tool-block-desc">
         A Claude Code plugin that keeps the record an agent's own notes are written from: your messages in your own words, with dates, and what happened in each coding session (commands run, what failed, what fixed it, why something was decided). No language model writes or searches the memory. A grammar parser decides what is stored and which later message replaced an earlier fact, and small models running on your CPU find the right passages. It needs no API key, works with any model, and keeps everything as plain files on your machine. Builds on the retrieval design of the Resonance Gate.
@@ -634,10 +702,27 @@
         <a href="https://doi.org/10.5281/zenodo.21446859" target="_blank" rel="noopener">Resonance Gate paper</a>
       </div>
     </div>
+
+    <div class="tool-block">
+      <p class="tool-block-title">Competence Gate — a metacognitive tool-router for Qwen3.5-4B</p>
+      <p class="tool-block-desc">
+        A ~10 MB LoRA adapter that reads the model's internal competence signal to route tool-calls: answer from parametric knowledge, search, or retrieve from local documents. Within-band AUROC 0.868 (VRS-Valid). Beats base-model tool-gating on parametric routing (Δd′ = 0.46, 95% CI [0.01, 0.89]). Reduces privacy leaks (0.22 → 0.10, CI excludes zero). Two dissociated metacognitive signals at different layers: retrieval-appropriateness from layer 1, factual competence from layer 18.
+      </p>
+      <p class="tool-block-desc">
+        <strong style="font-size:0.8rem; letter-spacing:0.03em;">Scope.</strong>
+        The gate does not improve grounded document QA: on SQuAD 2.0 unanswerables, its parametric-competence signal suppresses the base model's own abstention. Knowing what the weights hold and judging whether a passage supports an answer behave as distinct constructs, so the release makes no grounded-faithfulness claim.
+      </p>
+      <pre class="tool-block-install">git clone https://huggingface.co/synthiumjp/competence-gate-qwen3.5-4b</pre>
+      <div class="tool-block-links">
+        <a href="https://huggingface.co/synthiumjp/competence-gate-qwen3.5-4b" target="_blank" rel="noopener">Model</a>
+        <a href="https://zenodo.org/records/20436841" target="_blank" rel="noopener">PT-CSFT paper</a>
+        <a href="https://arxiv.org/abs/2604.22215" target="_blank" rel="noopener">Saturation paper</a>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <p class="section-label">Recent Work</p>
+  <section id="preprints">
+    <p class="section-label">Preprints</p>
 
     <!-- PROGRAMME 1: Metacognition & self-monitoring in LLMs -->
     <div class="programme">
@@ -647,39 +732,6 @@
       </div>
 
       <ul class="paper-list">
-
-        <li class="paper">
-          <details>
-            <summary>
-              <div class="paper-summary-row">
-                <span class="paper-chevron">▸</span>
-                <div class="paper-summary-body">
-                  <p class="paper-title">
-                    The Metacognitive Monitoring Battery: A Cross-Domain Benchmark for LLM Self-Monitoring
-                    <span class="status-badge status-preprint">Preprint</span>
-                  </p>
-                  <p class="paper-meta">arXiv:2604.15702 &nbsp;·&nbsp; Kaggle AGI Hackathon (Google DeepMind) &nbsp;·&nbsp; 2026</p>
-                  <p class="paper-oneline">A 524-item cross-domain battery for LLM self-monitoring. Three profiles emerge. Accuracy and metacognitive sensitivity rank opposite across 20 frontier LLMs.</p>
-                </div>
-              </div>
-            </summary>
-            <div class="paper-expand">
-              <p class="paper-desc">
-                A cross-domain behavioural assay of monitoring-control coupling in LLMs, grounded in the Nelson and Narens (1990) metacognitive framework. The battery comprises 524 items across six cognitive domains, each grounded in an established experimental paradigm. After every forced-choice response, dual probes adapted from Koriat and Goldsmith (1996) ask the model to KEEP or WITHDRAW its answer and to BET or decline. Applied to 20 frontier LLMs (10,480 evaluations), the battery discriminates three profiles consistent with the Nelson-Narens architecture: blanket confidence, blanket withdrawal, and selective sensitivity. Accuracy rank and metacognitive sensitivity rank are largely inverted. Scaling on metacognitive calibration is architecture-dependent. Monotonically decreasing (Qwen), monotonically increasing (GPT-5.4), or flat (Gemma). No universal scaling law.
-              </p>
-              <div class="paper-links">
-                <a href="https://arxiv.org/abs/2604.15702" target="_blank" rel="noopener">arXiv</a>
-                <a href="https://huggingface.co/papers/2604.15702" target="_blank" rel="noopener">Hugging Face</a>
-                <a href="https://github.com/synthiumjp/metacognitive-monitoring-battery" target="_blank" rel="noopener">Code &amp; data</a>
-                <a href="https://www.kaggle.com/benchmarks/jonpaulcacioli/classical-minds-modern-machines" target="_blank" rel="noopener">Kaggle writeup</a>
-              </div>
-              <div style="margin-top:0.75rem; background:var(--paper-warm); border-left:2px solid var(--ink-faint); padding:0.6rem 0.8rem;">
-                <p style="font-family:var(--mono); font-size:0.58rem; color:var(--ink-light); margin-bottom:0.35rem; letter-spacing:0.05em; text-transform:uppercase;">Load dataset</p>
-                <code style="font-family:var(--mono); font-size:0.65rem; color:var(--ink-mid);">from datasets import load_dataset<br>dataset = load_dataset("synthiumjp/metacognitive-monitoring-battery")</code>
-              </div>
-            </div>
-          </details>
-        </li>
 
         <li class="paper">
           <details>
@@ -706,6 +758,274 @@
               <div class="paper-links">
                 <a href="https://arxiv.org/abs/2604.17714" target="_blank" rel="noopener">arXiv</a>
                 <a href="https://github.com/synthiumjp/validity-scaling-llm" target="_blank" rel="noopener">Code (validity_screen 0.3.0)</a>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="paper">
+          <details>
+            <summary>
+              <div class="paper-summary-row">
+                <span class="paper-chevron">▸</span>
+                <div class="paper-summary-body">
+                  <p class="paper-title">
+                    Do LLMs Know What They Know? Measuring Metacognitive Efficiency with Signal Detection Theory
+                    <span class="status-badge status-preprint">Preprint</span>
+                  </p>
+                  <p class="paper-meta">arXiv:2603.25112 &nbsp;·&nbsp; 2026</p>
+                  <p class="paper-oneline">Type-2 SDT applied to LLM confidence across four models and 224,000 factual QA trials, using a model-free efficiency measure (meta-I2r). Metacognitive information varies 1.98-fold and is not predicted by accuracy.</p>
+                </div>
+              </div>
+            </summary>
+            <div class="paper-expand">
+              <p class="paper-desc">
+                Standard calibration metrics (ECE, Brier score) conflate how much a model knows (Type-1 accuracy) with how well its confidence signal tracks that knowledge (Type-2 metacognitive sensitivity). This work applies Signal Detection Theory to decompose these capacities, treating token-level normalised log-probability as a graded confidence variable and answer correctness as the state to be discriminated. Because the meta-d′ efficiency ratio is not well defined for open-ended QA, which lacks a two-alternative Type-1 decision, metacognitive efficiency is quantified with a model-free information measure, normalised metacognitive information (meta-I2r). Applied to four LLMs across 224,000 factual QA trials: metacognitive information varies by a factor of 1.98 across models and is not predicted by accuracy, with Gemma-2 reliably the least informative. The confidence signal has model-specific unequal-variance structure (z-ROC slopes from 0.78 to 1.18) invisible to calibration metrics. Metacognitive information is domain-specific, weakest in Science & Technology for every model. Temperature dissociates Type-1 accuracy from metacognitive information, which stays near-flat for three of four models while accuracy falls. Metacognitive information tracks the accuracy gain from confidence-based abstention exactly (ρ = +1.00) while accuracy does not. This version (v3) corrects a differential length bias in the automated correctness scorer; the inverse accuracy–efficiency coupling reported in v1 and v2 does not survive that correction.
+              </p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/abs/2603.25112" target="_blank" rel="noopener">arXiv</a>
+                <a href="https://osf.io/5q7mt/" target="_blank" rel="noopener">OSF pre-registration</a>
+                <a href="https://github.com/synthiumjp/sdt_calibration" target="_blank" rel="noopener">Code</a>
+                <a href="https://github.com/synthiumjp/metacognition-audit" target="_blank" rel="noopener">Audit &amp; scorer correction</a>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="paper">
+          <details>
+            <summary>
+              <div class="paper-summary-row">
+                <span class="paper-chevron">▸</span>
+                <div class="paper-summary-body">
+                  <p class="paper-title">
+                    The Metacognitive Profile Atlas: Domain-Level Confidence Discrimination in 33 Frontier LLMs on MMLU
+                    <span class="status-badge status-preprint">Preprint</span>
+                  </p>
+                  <p class="paper-meta">arXiv:2605.06673 (v2, corrected) &nbsp;·&nbsp; 2026</p>
+                  <p class="paper-oneline">An open dataset of answers and verbalized confidence from 33 frontier LLMs on 1,500 MMLU items. Confidence discriminates best on Applied/Professional items and worst on Formal Reasoning and Natural Science.</p>
+                </div>
+              </div>
+            </summary>
+            <div class="paper-expand">
+              <p class="paper-desc">
+                The Metacognitive Profile Atlas is a corpus of answer-plus-verbalized-confidence data from 33 frontier LLMs on 1,500 MMLU items stratified into six subject-group bins (46,157 scored observations after excluding parser-supplied values). It allows Type-2 AUROC, the degree to which confidence discriminates correct from incorrect answers, to be decomposed by domain. The reliable finding is a population-level ordering on MMLU: confidence discriminates best on Applied/Professional items (mean AUROC .750; ranked first in 100% of bootstrap resamples) and worst on Formal Reasoning and Natural Science (bottom two in 93% and 92%; Friedman χ²(5) = 28.26, p &lt; .0001). After Holm correction, Applied exceeds Formal, Science, Social and Humanities; no other pair survives. The ordering holds when imprecise cells are excluded or down-weighted. Per-model six-domain profiles are not reliable (median split-half r = .16) and are released for exploration only. Within-family similarity of profile shape is significant overall, but after multiplicity correction only Anthropic is individually supported. Paired-item analysis separates genuine monitoring gains (Opus 4.1 to 4.5 and 4.7) from error removal (Gemma 3 27B to Gemma 4 31B). Models whose binary-probe confidence failed or could not be certified on a separate battery discriminate well under verbalized confidence, and three Gemma 3 models show the reverse pattern.
+              </p>
+              <p class="paper-desc">
+                <strong style="font-size:0.8rem; letter-spacing:0.03em;">Version 2.</strong> Incorporates revisions committed during peer review and narrows claims to the population-level ordering. Excludes 980 parser-imputed confidence values for GPT-oss-120B, whose v1 "anomalous" profile was an artefact of them (on its 518 genuine responses its AUROC is .800). Replaces descriptions of battery models as "Invalid" and of DeepSeek-R1 as inverted, which relied on the corrected validity screen v1. The paper's appendix lists every changed claim.</p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/abs/2605.06673" target="_blank" rel="noopener">arXiv</a>
+                <a href="https://github.com/synthiumjp/metacognitive-profile-atlas" target="_blank" rel="noopener">Code &amp; data</a>
+                <a href="https://huggingface.co/datasets/synthiumjp/metacognitive-profile-atlas" target="_blank" rel="noopener">Dataset</a>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="paper">
+          <details>
+            <summary>
+              <div class="paper-summary-row">
+                <span class="paper-chevron">▸</span>
+                <div class="paper-summary-body">
+                  <p class="paper-title">
+                    The Metacognitive Monitoring Battery: A Cross-Domain Benchmark for LLM Self-Monitoring
+                    <span class="status-badge status-preprint">Preprint</span>
+                  </p>
+                  <p class="paper-meta">arXiv:2604.15702 &nbsp;·&nbsp; Kaggle AGI Hackathon (Google DeepMind) &nbsp;·&nbsp; 2026</p>
+                  <p class="paper-oneline">A 524-item cross-domain battery for LLM self-monitoring. Three profiles emerge. Accuracy and metacognitive sensitivity rank opposite across 20 frontier LLMs.</p>
+                </div>
+              </div>
+            </summary>
+            <div class="paper-expand">
+              <p class="paper-desc">
+                A cross-domain behavioural assay of monitoring-control coupling in LLMs, grounded in the Nelson and Narens (1990) metacognitive framework. The battery comprises 524 items across six cognitive domains, each grounded in an established experimental paradigm. After every forced-choice response, dual probes adapted from Koriat and Goldsmith (1996) ask the model to KEEP or WITHDRAW its answer and to BET or decline. Applied to 20 frontier LLMs (10,480 evaluations), the battery discriminates three profiles consistent with the Nelson-Narens architecture: blanket confidence, blanket withdrawal, and selective sensitivity. Accuracy rank and metacognitive sensitivity rank are largely inverted. Scaling on metacognitive calibration is architecture-dependent. Monotonically decreasing (Qwen), monotonically increasing (GPT-5.4), or flat (Gemma). No universal scaling law.
+              </p>
+              <p class="paper-desc">
+                <strong style="font-size:0.8rem; letter-spacing:0.03em;">Note.</strong> The corrected validity screen paper (arXiv:2604.17714 v2) found scoring errors in this battery's free-text track. Results that include that track, among them DeepSeek-R1's profile, are being revised.
+              </p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/abs/2604.15702" target="_blank" rel="noopener">arXiv</a>
+                <a href="https://huggingface.co/papers/2604.15702" target="_blank" rel="noopener">Hugging Face</a>
+                <a href="https://github.com/synthiumjp/metacognitive-monitoring-battery" target="_blank" rel="noopener">Code &amp; data</a>
+                <a href="https://www.kaggle.com/benchmarks/jonpaulcacioli/classical-minds-modern-machines" target="_blank" rel="noopener">Kaggle writeup</a>
+              </div>
+              <div style="margin-top:0.75rem; background:var(--paper-warm); border-left:2px solid var(--ink-faint); padding:0.6rem 0.8rem;">
+                <p style="font-family:var(--mono); font-size:0.58rem; color:var(--ink-light); margin-bottom:0.35rem; letter-spacing:0.05em; text-transform:uppercase;">Load dataset</p>
+                <code style="font-family:var(--mono); font-size:0.65rem; color:var(--ink-mid);">from datasets import load_dataset<br>dataset = load_dataset("synthiumjp/metacognitive-monitoring-battery")</code>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="paper">
+          <details>
+            <summary>
+              <div class="paper-summary-row">
+                <span class="paper-chevron">▸</span>
+                <div class="paper-summary-body">
+                  <p class="paper-title">
+                    Repairing the Know-Say Gap: A No-Finetuning Probe-to-Logit Confidence Controller
+                    <span class="status-badge status-preprint">Preprint</span>
+                  </p>
+                  <p class="paper-meta">Zenodo:10.5281/zenodo.21237443 &nbsp;·&nbsp; 2026</p>
+                  <p class="paper-oneline">A ten-weight projection from a mid-layer probe onto the confidence-token logits makes models verbalise calibrated confidence without changing any weights. Beats five-sample self-consistency on 4/5 models at a fifth of the inference cost.</p>
+                </div>
+              </div>
+            </summary>
+            <div class="paper-expand">
+              <p class="paper-desc">
+                The know-say gap — models hold usable correctness signals in hidden states while verbalising uninformative confidence — is better explained as a routing bottleneck than a missing capability. A linear probe on a mid-layer state, paired with a ten-weight projection onto the confidence-token logits and fit on a few hundred labelled examples, repairs the gap without changing a single weight. Across five base models on TriviaQA, the controller out-discriminates five-sample self-consistency on 4/5 models at a fifth of the inference cost, matches or beats P(True) at every model below 72B, and is the only single-pass method whose confidence never inverts. In a controlled installation study, the head-to-logit route reaches verbal AUROC2 0.765 and survives a subsequent alignment pass, while fine-tuning the model to emit confidence (LoRA or SFT) leaves it near chance (0.57-0.58). Under a criterion-validated psychometric screen, the controller is the only signal that stays valid across models and binarisations while every baseline fails somewhere.
+              </p>
+              <div class="paper-links">
+                <a href="papers/know-say-gap.html">Paper page</a>
+                <a href="https://zenodo.org/records/21237443" target="_blank" rel="noopener">Zenodo</a>
+                <a href="https://osf.io/puf4r/" target="_blank" rel="noopener">OSF pre-registration</a>
+                <a href="https://github.com/synthiumjp/regime-scale" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="paper">
+          <details>
+            <summary>
+              <div class="paper-summary-row">
+                <span class="paper-chevron">▸</span>
+                <div class="paper-summary-body">
+                  <p class="paper-title">
+                    Making LLMs Say What They Know: Probe-Targeted Fine-Tuning for Verbal Confidence Calibration
+                    <span class="status-badge status-preprint">Preprint</span>
+                  </p>
+                  <p class="paper-meta">Zenodo:10.5281/zenodo.20436841 &nbsp;·&nbsp; 2026</p>
+                  <p class="paper-oneline">PT-CSFT recovers 91-115% of probe discrimination in verbal confidence at 7-32B. Activation patching confirms verbal confidence failure is a position-specific routing problem.</p>
+                </div>
+              </div>
+            </summary>
+            <div class="paper-expand">
+              <p class="paper-desc">
+                Scales the Phase 0 CSFT protocol to eight models (7B-72B, four families) across TriviaQA, GSM8K, and ARC-Challenge. PT-CSFT uses a linear probe on the model's own hidden states to generate continuous confidence targets for LoRA fine-tuning. At 7-32B, PT-CSFT recovers 91-115% of probe discrimination in verbal confidence. At 70B, a two-stage curriculum closes 66% of the gap (AUROC2 = 0.797), producing the first VRS-Valid confidence signal at 70B. Controlled activation patching at the confidence-token position supports the interpretation that verbal confidence failure is a routing problem: the intervention is position-specific, bidirectional, selective (83% of answers unchanged), and follows a near-monotonic layer-depth gradient (Spearman rho = 0.976). The logit readout universally rescues where text confidence fails. Multi-seed replication across three families confirms stability.
+              </p>
+              <div class="paper-links">
+                <a href="papers/ptcsft.html">Paper page</a>
+                <a href="https://zenodo.org/records/20436841" target="_blank" rel="noopener">Zenodo</a>
+                <a href="https://osf.io/ngkwc/" target="_blank" rel="noopener">OSF pre-registration</a>
+                <a href="https://github.com/synthiumjp/metacog-engineering" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="paper">
+          <details>
+            <summary>
+              <div class="paper-summary-row">
+                <span class="paper-chevron">▸</span>
+                <div class="paper-summary-body">
+                  <p class="paper-title">
+                    The Resonance Gate: Endogenous Confidence from Retrieval Geometry in a Vector-Symbolic Memory
+                    <span class="status-badge status-preprint">Preprint</span>
+                  </p>
+                  <p class="paper-meta">Zenodo:10.5281/zenodo.21446859 &nbsp;·&nbsp; 2026</p>
+                  <p class="paper-oneline">Confidence read directly from the geometry of a vector-symbolic memory cleanup, with no confidence-specific training. A self-commissioned adversarial audit shows the endogenous signal is store-membership, not error detection.</p>
+                </div>
+              </div>
+            </summary>
+            <div class="paper-expand">
+              <p class="paper-desc">
+                Most systems that give a language model long-term memory or a sense of its own limits add an exogenous confidence estimator: a second model, a trained head, or an LLM judge that inspects an answer after it is produced. This work asks whether confidence can instead be endogenous, a structural property of the retrieval operation itself. The Resonance Gate is a vector-symbolic (VSA/MAP) memory substrate in which retrieving an answer and scoring confidence in it are one operation, read from the geometry of a cleanup; a small frozen transformer verbalises gate-approved content and is never consulted for facts, and no confidence-specific training exists anywhere in the system. A pre-registered confirmatory evaluation, a self-commissioned adversarial audit, and a harder fair-corpus re-test were all made public before the paper. An untrained closed-form mapping of the retrieval geometry to a belief/disbelief/uncertainty opinion carries essentially all the correctness information a trained logistic readout of the same features extracts (gap 0.013 AUROC2 on the clean corpus, inside a pre-registered 0.02 margin). Under a verify-then-speak discipline, ungrounded assertions in templated output are eliminated (0 of 263 templated bodies; 1 of 288 total). The endogenous signal is a store-membership signal, not an error detector: it separates what is in memory from what is not (+0.077 AUROC2 over a zero-parameter exact-key oracle, CI excludes zero), but among items it answers it ranks correctness at chance (0.516). The clean-corpus ambiguity and calibration ceilings first measured (both 1.00) were artifacts of item construction that the audit exposed.
+              </p>
+              <div class="paper-links">
+                <a href="papers/resonance-gate.html">Paper page</a>
+                <a href="https://zenodo.org/records/21446859" target="_blank" rel="noopener">Zenodo</a>
+                <a href="https://osf.io/95e2q/" target="_blank" rel="noopener">OSF pre-registration</a>
+                <a href="https://github.com/synthiumjp/resonance-gate" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="paper">
+          <details>
+            <summary>
+              <div class="paper-summary-row">
+                <span class="paper-chevron">▸</span>
+                <div class="paper-summary-body">
+                  <p class="paper-title">
+                    Thinking Mode Induces Confidence Compression in Reasoning LLMs: A Pre-Registered Type-2 SDT Analysis
+                    <span class="status-badge status-preprint">Preprint</span>
+                  </p>
+                  <p class="paper-meta">Zenodo:10.5281/zenodo.20394749 &nbsp;·&nbsp; 2026</p>
+                  <p class="paper-oneline">Thinking mode improves accuracy but significantly reduces NLP-based AUROC2 in all three models tested. The mechanism is NLP compression: thinking-mode variance drops to 16% of non-thinking levels.</p>
+                </div>
+              </div>
+            </summary>
+            <div class="paper-expand">
+              <p class="paper-desc">
+                Pre-registered study (Stage 1 of 2) testing whether thinking mode improves the discriminative power of token-probability-derived confidence signals. Three 7-8B reasoning models answered 2,000 TriviaQA items in thinking and non-thinking mode. Thinking mode improved accuracy but significantly reduced NLP-based AUROC2 in all three models (Qwen3-8B: delta = -0.231, 95% CI [-0.262, -0.198]). The mechanism is NLP compression: thinking-mode NLP variance dropped to 16% of non-thinking levels.
+              </p>
+              <div class="paper-links">
+                <a href="papers/thinking-mode-confidence-compression.html">Paper page</a>
+                <a href="https://zenodo.org/records/20394749" target="_blank" rel="noopener">Zenodo</a>
+                <a href="https://osf.io/2jwub/" target="_blank" rel="noopener">OSF pre-registration</a>
+                <a href="https://github.com/synthiumjp/reasoning-metacog" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="paper">
+          <details>
+            <summary>
+              <div class="paper-summary-row">
+                <span class="paper-chevron">▸</span>
+                <div class="paper-summary-body">
+                  <p class="paper-title">
+                    LLMs as Signal Detectors: Sensitivity, Bias, and the Temperature-Criterion Analogy
+                    <span class="status-badge status-preprint">Preprint</span>
+                  </p>
+                  <p class="paper-meta">arXiv:2603.14893 &nbsp;·&nbsp; 2026</p>
+                  <p class="paper-oneline">Full parametric SDT applied to three LLMs across 168,000 trials. Temperature does not function as a clean criterion shift.</p>
+                </div>
+              </div>
+            </summary>
+            <div class="paper-expand">
+              <p class="paper-desc">
+                Standard LLM calibration metrics such as ECE conflate sensitivity (discriminating correct from incorrect) and bias (the tendency toward confident or cautious responding). This pre-registered study treats three LLMs as psychophysical observers performing factual discrimination across 168,000 trials, applying the full parametric SDT framework (unequal-variance model fitting, criterion estimation, z-ROC analysis) for the first time to language models. Temperature does not function as a clean criterion shift. It simultaneously increases sensitivity and shifts criterion. Models occupying distinct positions in sensitivity-bias space were indistinguishable by calibration metrics alone.
+              </p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/abs/2603.14893" target="_blank" rel="noopener">arXiv</a>
+                <a href="https://osf.io/mr7u3/" target="_blank" rel="noopener">OSF pre-registration</a>
+                <a href="https://anonymous.4open.science/r/sdt_calibration-3662/README.md" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="paper">
+          <details>
+            <summary>
+              <div class="paper-summary-row">
+                <span class="paper-chevron">▸</span>
+                <div class="paper-summary-body">
+                  <p class="paper-title">
+                    Quantisation Reshapes the Metacognitive Geometry of Language Models
+                    <span class="status-badge status-preprint">Preprint</span>
+                  </p>
+                  <p class="paper-meta">arXiv:2604.08976 &nbsp;·&nbsp; 2026</p>
+                  <p class="paper-oneline">M-ratio profiles across knowledge domains are uncorrelated across quantisation formats (ρ = 0.00). AUROC2 rankings are perfectly stable (ρ = 1.00).</p>
+                </div>
+              </div>
+            </summary>
+            <div class="paper-expand">
+              <p class="paper-desc">
+                A pre-registered intervention study that set out to improve domain-specific metacognition through targeted SFT, and instead discovered that M-ratio profiles are format-dependent. Quantisation restructures domain-level metacognitive geometry completely (Spearman ρ = 0.00 across Q5_K_M and f16), while Type-2 AUROC rankings are perfectly stable (ρ = 1.00). The dissociation localises to the M-ratio normalisation: quantisation shifts d′ non-proportionally across domains, which propagates through division into an apparent profile restructuring absent in the raw discrimination signal. Diagnostic systems relying on M-ratio profiles have an unexamined dependency on inference format. AUROC2-based diagnostics do not.
+              </p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/abs/2604.08976" target="_blank" rel="noopener">arXiv</a>
+                <a href="https://osf.io/8c6kp/" target="_blank" rel="noopener">OSF pre-registration (pilot)</a>
+                <a href="https://osf.io/juhcr/" target="_blank" rel="noopener">OSF pre-registration (confirmatory)</a>
+                <a href="https://github.com/synthiumjp/sdt-calibration" target="_blank" rel="noopener">Code</a>
               </div>
             </div>
           </details>
@@ -778,35 +1098,6 @@
                 <span class="paper-chevron">▸</span>
                 <div class="paper-summary-body">
                   <p class="paper-title">
-                    Making LLMs Say What They Know: Probe-Targeted Fine-Tuning for Verbal Confidence Calibration
-                    <span class="status-badge status-preprint">Preprint</span>
-                  </p>
-                  <p class="paper-meta">Zenodo:10.5281/zenodo.20436841 &nbsp;·&nbsp; 2026</p>
-                  <p class="paper-oneline">PT-CSFT recovers 91-115% of probe discrimination in verbal confidence at 7-32B. Activation patching confirms verbal confidence failure is a position-specific routing problem.</p>
-                </div>
-              </div>
-            </summary>
-            <div class="paper-expand">
-              <p class="paper-desc">
-                Scales the Phase 0 CSFT protocol to eight models (7B-72B, four families) across TriviaQA, GSM8K, and ARC-Challenge. PT-CSFT uses a linear probe on the model's own hidden states to generate continuous confidence targets for LoRA fine-tuning. At 7-32B, PT-CSFT recovers 91-115% of probe discrimination in verbal confidence. At 70B, a two-stage curriculum closes 66% of the gap (AUROC2 = 0.797), producing the first VRS-Valid confidence signal at 70B. Controlled activation patching at the confidence-token position supports the interpretation that verbal confidence failure is a routing problem: the intervention is position-specific, bidirectional, selective (83% of answers unchanged), and follows a near-monotonic layer-depth gradient (Spearman rho = 0.976). The logit readout universally rescues where text confidence fails. Multi-seed replication across three families confirms stability.
-              </p>
-              <div class="paper-links">
-                <a href="papers/ptcsft.html">Paper page</a>
-                <a href="https://zenodo.org/records/20436841" target="_blank" rel="noopener">Zenodo</a>
-                <a href="https://osf.io/ngkwc/" target="_blank" rel="noopener">OSF pre-registration</a>
-                <a href="https://github.com/synthiumjp/metacog-engineering" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </details>
-        </li>
-
-        <li class="paper">
-          <details>
-            <summary>
-              <div class="paper-summary-row">
-                <span class="paper-chevron">▸</span>
-                <div class="paper-summary-body">
-                  <p class="paper-title">
                     K-Way Energy Probes for Metacognition Reduce to Softmax in Discriminative Predictive Coding Networks
                     <span class="status-badge status-preprint">Preprint</span>
                   </p>
@@ -855,210 +1146,6 @@
             </div>
           </details>
         </li>
-
-        <li class="paper">
-          <details>
-            <summary>
-              <div class="paper-summary-row">
-                <span class="paper-chevron">▸</span>
-                <div class="paper-summary-body">
-                  <p class="paper-title">
-                    Quantisation Reshapes the Metacognitive Geometry of Language Models
-                    <span class="status-badge status-preprint">Preprint</span>
-                  </p>
-                  <p class="paper-meta">arXiv:2604.08976 &nbsp;·&nbsp; 2026</p>
-                  <p class="paper-oneline">M-ratio profiles across knowledge domains are uncorrelated across quantisation formats (ρ = 0.00). AUROC2 rankings are perfectly stable (ρ = 1.00).</p>
-                </div>
-              </div>
-            </summary>
-            <div class="paper-expand">
-              <p class="paper-desc">
-                A pre-registered intervention study that set out to improve domain-specific metacognition through targeted SFT, and instead discovered that M-ratio profiles are format-dependent. Quantisation restructures domain-level metacognitive geometry completely (Spearman ρ = 0.00 across Q5_K_M and f16), while Type-2 AUROC rankings are perfectly stable (ρ = 1.00). The dissociation localises to the M-ratio normalisation: quantisation shifts d′ non-proportionally across domains, which propagates through division into an apparent profile restructuring absent in the raw discrimination signal. Diagnostic systems relying on M-ratio profiles have an unexamined dependency on inference format. AUROC2-based diagnostics do not.
-              </p>
-              <div class="paper-links">
-                <a href="https://arxiv.org/abs/2604.08976" target="_blank" rel="noopener">arXiv</a>
-                <a href="https://osf.io/8c6kp/" target="_blank" rel="noopener">OSF pre-registration (pilot)</a>
-                <a href="https://osf.io/juhcr/" target="_blank" rel="noopener">OSF pre-registration (confirmatory)</a>
-                <a href="https://github.com/synthiumjp/sdt-calibration" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </details>
-        </li>
-
-        <li class="paper">
-          <details>
-            <summary>
-              <div class="paper-summary-row">
-                <span class="paper-chevron">▸</span>
-                <div class="paper-summary-body">
-                  <p class="paper-title">
-                    Do LLMs Know What They Know? Measuring Metacognitive Efficiency with Signal Detection Theory
-                    <span class="status-badge status-preprint">Preprint</span>
-                  </p>
-                  <p class="paper-meta">arXiv:2603.25112 &nbsp;·&nbsp; 2026</p>
-                  <p class="paper-oneline">Type-2 SDT applied to LLM confidence across four models and 224,000 factual QA trials, using a model-free efficiency measure (meta-I2r). Metacognitive information varies 1.98-fold and is not predicted by accuracy.</p>
-                </div>
-              </div>
-            </summary>
-            <div class="paper-expand">
-              <p class="paper-desc">
-                Standard calibration metrics (ECE, Brier score) conflate how much a model knows (Type-1 accuracy) with how well its confidence signal tracks that knowledge (Type-2 metacognitive sensitivity). This work applies Signal Detection Theory to decompose these capacities, treating token-level normalised log-probability as a graded confidence variable and answer correctness as the state to be discriminated. Because the meta-d′ efficiency ratio is not well defined for open-ended QA, which lacks a two-alternative Type-1 decision, metacognitive efficiency is quantified with a model-free information measure, normalised metacognitive information (meta-I2r). Applied to four LLMs across 224,000 factual QA trials: metacognitive information varies by a factor of 1.98 across models and is not predicted by accuracy, with Gemma-2 reliably the least informative. The confidence signal has model-specific unequal-variance structure (z-ROC slopes from 0.78 to 1.18) invisible to calibration metrics. Metacognitive information is domain-specific, weakest in Science & Technology for every model. Temperature dissociates Type-1 accuracy from metacognitive information, which stays near-flat for three of four models while accuracy falls. Metacognitive information tracks the accuracy gain from confidence-based abstention exactly (ρ = +1.00) while accuracy does not. This version (v3) corrects a differential length bias in the automated correctness scorer; the inverse accuracy–efficiency coupling reported in v1 and v2 does not survive that correction.
-              </p>
-              <div class="paper-links">
-                <a href="https://arxiv.org/abs/2603.25112" target="_blank" rel="noopener">arXiv</a>
-                <a href="https://osf.io/5q7mt/" target="_blank" rel="noopener">OSF pre-registration</a>
-                <a href="https://github.com/synthiumjp/sdt_calibration" target="_blank" rel="noopener">Code</a>
-                <a href="https://github.com/synthiumjp/metacognition-audit" target="_blank" rel="noopener">Audit &amp; scorer correction</a>
-              </div>
-            </div>
-          </details>
-        </li>
-
-        <li class="paper">
-          <details>
-            <summary>
-              <div class="paper-summary-row">
-                <span class="paper-chevron">▸</span>
-                <div class="paper-summary-body">
-                  <p class="paper-title">
-                    LLMs as Signal Detectors: Sensitivity, Bias, and the Temperature-Criterion Analogy
-                    <span class="status-badge status-preprint">Preprint</span>
-                  </p>
-                  <p class="paper-meta">arXiv:2603.14893 &nbsp;·&nbsp; 2026</p>
-                  <p class="paper-oneline">Full parametric SDT applied to three LLMs across 168,000 trials. Temperature does not function as a clean criterion shift.</p>
-                </div>
-              </div>
-            </summary>
-            <div class="paper-expand">
-              <p class="paper-desc">
-                Standard LLM calibration metrics such as ECE conflate sensitivity (discriminating correct from incorrect) and bias (the tendency toward confident or cautious responding). This pre-registered study treats three LLMs as psychophysical observers performing factual discrimination across 168,000 trials, applying the full parametric SDT framework (unequal-variance model fitting, criterion estimation, z-ROC analysis) for the first time to language models. Temperature does not function as a clean criterion shift. It simultaneously increases sensitivity and shifts criterion. Models occupying distinct positions in sensitivity-bias space were indistinguishable by calibration metrics alone.
-              </p>
-              <div class="paper-links">
-                <a href="https://arxiv.org/abs/2603.14893" target="_blank" rel="noopener">arXiv</a>
-                <a href="https://osf.io/mr7u3/" target="_blank" rel="noopener">OSF pre-registration</a>
-                <a href="https://anonymous.4open.science/r/sdt_calibration-3662/README.md" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </details>
-        </li>
-
-        <li class="paper">
-          <details>
-            <summary>
-              <div class="paper-summary-row">
-                <span class="paper-chevron">▸</span>
-                <div class="paper-summary-body">
-                  <p class="paper-title">
-                    The Metacognitive Profile Atlas: Domain-Level Confidence Discrimination in 33 Frontier LLMs on MMLU
-                    <span class="status-badge status-preprint">Preprint</span>
-                  </p>
-                  <p class="paper-meta">arXiv:2605.06673 (v2, corrected) &nbsp;·&nbsp; 2026</p>
-                  <p class="paper-oneline">An open dataset of answers and verbalized confidence from 33 frontier LLMs on 1,500 MMLU items. Confidence discriminates best on Applied/Professional items and worst on Formal Reasoning and Natural Science.</p>
-                </div>
-              </div>
-            </summary>
-            <div class="paper-expand">
-              <p class="paper-desc">
-                The Metacognitive Profile Atlas is a corpus of answer-plus-verbalized-confidence data from 33 frontier LLMs on 1,500 MMLU items stratified into six subject-group bins (46,157 scored observations after excluding parser-supplied values). It allows Type-2 AUROC, the degree to which confidence discriminates correct from incorrect answers, to be decomposed by domain. The reliable finding is a population-level ordering on MMLU: confidence discriminates best on Applied/Professional items (mean AUROC .750; ranked first in 100% of bootstrap resamples) and worst on Formal Reasoning and Natural Science (bottom two in 93% and 92%; Friedman χ²(5) = 28.26, p &lt; .0001). After Holm correction, Applied exceeds Formal, Science, Social and Humanities; no other pair survives. The ordering holds when imprecise cells are excluded or down-weighted. Per-model six-domain profiles are not reliable (median split-half r = .16) and are released for exploration only. Within-family similarity of profile shape is significant overall, but after multiplicity correction only Anthropic is individually supported. Paired-item analysis separates genuine monitoring gains (Opus 4.1 to 4.5 and 4.7) from error removal (Gemma 3 27B to Gemma 4 31B). Models whose binary-probe confidence failed or could not be certified on a separate battery discriminate well under verbalized confidence, and three Gemma 3 models show the reverse pattern.
-              </p>
-              <p class="paper-desc">
-                <strong style="font-size:0.8rem; letter-spacing:0.03em;">Version 2.</strong> Incorporates revisions committed during peer review and narrows claims to the population-level ordering. Excludes 980 parser-imputed confidence values for GPT-oss-120B, whose v1 "anomalous" profile was an artefact of them (on its 518 genuine responses its AUROC is .800). Replaces descriptions of battery models as "Invalid" and of DeepSeek-R1 as inverted, which relied on the corrected validity screen v1. The paper's appendix lists every changed claim.</p>
-              <div class="paper-links">
-                <a href="https://arxiv.org/abs/2605.06673" target="_blank" rel="noopener">arXiv</a>
-                <a href="https://github.com/synthiumjp/metacognitive-profile-atlas" target="_blank" rel="noopener">Code &amp; data</a>
-                <a href="https://huggingface.co/datasets/synthiumjp/metacognitive-profile-atlas" target="_blank" rel="noopener">Dataset</a>
-              </div>
-            </div>
-          </details>
-        </li>
-
-        <li class="paper">
-          <details>
-            <summary>
-              <div class="paper-summary-row">
-                <span class="paper-chevron">▸</span>
-                <div class="paper-summary-body">
-                  <p class="paper-title">
-                    Thinking Mode Induces Confidence Compression in Reasoning LLMs: A Pre-Registered Type-2 SDT Analysis
-                    <span class="status-badge status-preprint">Preprint</span>
-                  </p>
-                  <p class="paper-meta">Zenodo:10.5281/zenodo.20394749 &nbsp;·&nbsp; 2026</p>
-                  <p class="paper-oneline">Thinking mode improves accuracy but significantly reduces NLP-based AUROC2 in all three models tested. The mechanism is NLP compression: thinking-mode variance drops to 16% of non-thinking levels.</p>
-                </div>
-              </div>
-            </summary>
-            <div class="paper-expand">
-              <p class="paper-desc">
-                Pre-registered study (Stage 1 of 2) testing whether thinking mode improves the discriminative power of token-probability-derived confidence signals. Three 7-8B reasoning models answered 2,000 TriviaQA items in thinking and non-thinking mode. Thinking mode improved accuracy but significantly reduced NLP-based AUROC2 in all three models (Qwen3-8B: delta = -0.231, 95% CI [-0.262, -0.198]). The mechanism is NLP compression: thinking-mode NLP variance dropped to 16% of non-thinking levels.
-              </p>
-              <div class="paper-links">
-                <a href="papers/thinking-mode-confidence-compression.html">Paper page</a>
-                <a href="https://zenodo.org/records/20394749" target="_blank" rel="noopener">Zenodo</a>
-                <a href="https://osf.io/2jwub/" target="_blank" rel="noopener">OSF pre-registration</a>
-                <a href="https://github.com/synthiumjp/reasoning-metacog" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </details>
-        </li>
-
-        <li class="paper">
-          <details>
-            <summary>
-              <div class="paper-summary-row">
-                <span class="paper-chevron">▸</span>
-                <div class="paper-summary-body">
-                  <p class="paper-title">
-                    Repairing the Know-Say Gap: A No-Finetuning Probe-to-Logit Confidence Controller
-                    <span class="status-badge status-preprint">Preprint</span>
-                  </p>
-                  <p class="paper-meta">Zenodo:10.5281/zenodo.21237443 &nbsp;·&nbsp; 2026</p>
-                  <p class="paper-oneline">A ten-weight projection from a mid-layer probe onto the confidence-token logits makes models verbalise calibrated confidence without changing any weights. Beats five-sample self-consistency on 4/5 models at a fifth of the inference cost.</p>
-                </div>
-              </div>
-            </summary>
-            <div class="paper-expand">
-              <p class="paper-desc">
-                The know-say gap — models hold usable correctness signals in hidden states while verbalising uninformative confidence — is better explained as a routing bottleneck than a missing capability. A linear probe on a mid-layer state, paired with a ten-weight projection onto the confidence-token logits and fit on a few hundred labelled examples, repairs the gap without changing a single weight. Across five base models on TriviaQA, the controller out-discriminates five-sample self-consistency on 4/5 models at a fifth of the inference cost, matches or beats P(True) at every model below 72B, and is the only single-pass method whose confidence never inverts. In a controlled installation study, the head-to-logit route reaches verbal AUROC2 0.765 and survives a subsequent alignment pass, while fine-tuning the model to emit confidence (LoRA or SFT) leaves it near chance (0.57-0.58). Under a criterion-validated psychometric screen, the controller is the only signal that stays valid across models and binarisations while every baseline fails somewhere.
-              </p>
-              <div class="paper-links">
-                <a href="papers/know-say-gap.html">Paper page</a>
-                <a href="https://zenodo.org/records/21237443" target="_blank" rel="noopener">Zenodo</a>
-                <a href="https://osf.io/puf4r/" target="_blank" rel="noopener">OSF pre-registration</a>
-                <a href="https://github.com/synthiumjp/regime-scale" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </details>
-        </li>
-
-        <li class="paper">
-          <details>
-            <summary>
-              <div class="paper-summary-row">
-                <span class="paper-chevron">▸</span>
-                <div class="paper-summary-body">
-                  <p class="paper-title">
-                    The Resonance Gate: Endogenous Confidence from Retrieval Geometry in a Vector-Symbolic Memory
-                    <span class="status-badge status-preprint">Preprint</span>
-                  </p>
-                  <p class="paper-meta">Zenodo:10.5281/zenodo.21446859 &nbsp;·&nbsp; 2026</p>
-                  <p class="paper-oneline">Confidence read directly from the geometry of a vector-symbolic memory cleanup, with no confidence-specific training. A self-commissioned adversarial audit shows the endogenous signal is store-membership, not error detection.</p>
-                </div>
-              </div>
-            </summary>
-            <div class="paper-expand">
-              <p class="paper-desc">
-                Most systems that give a language model long-term memory or a sense of its own limits add an exogenous confidence estimator: a second model, a trained head, or an LLM judge that inspects an answer after it is produced. This work asks whether confidence can instead be endogenous, a structural property of the retrieval operation itself. The Resonance Gate is a vector-symbolic (VSA/MAP) memory substrate in which retrieving an answer and scoring confidence in it are one operation, read from the geometry of a cleanup; a small frozen transformer verbalises gate-approved content and is never consulted for facts, and no confidence-specific training exists anywhere in the system. A pre-registered confirmatory evaluation, a self-commissioned adversarial audit, and a harder fair-corpus re-test were all made public before the paper. An untrained closed-form mapping of the retrieval geometry to a belief/disbelief/uncertainty opinion carries essentially all the correctness information a trained logistic readout of the same features extracts (gap 0.013 AUROC2 on the clean corpus, inside a pre-registered 0.02 margin). Under a verify-then-speak discipline, ungrounded assertions in templated output are eliminated (0 of 263 templated bodies; 1 of 288 total). The endogenous signal is a store-membership signal, not an error detector: it separates what is in memory from what is not (+0.077 AUROC2 over a zero-parameter exact-key oracle, CI excludes zero), but among items it answers it ranks correctness at chance (0.516). The clean-corpus ambiguity and calibration ceilings first measured (both 1.00) were artifacts of item construction that the audit exposed.
-              </p>
-              <div class="paper-links">
-                <a href="papers/resonance-gate.html">Paper page</a>
-                <a href="https://zenodo.org/records/21446859" target="_blank" rel="noopener">Zenodo</a>
-                <a href="https://osf.io/95e2q/" target="_blank" rel="noopener">OSF pre-registration</a>
-                <a href="https://github.com/synthiumjp/resonance-gate" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </details>
-        </li>
-
       </ul>
     </div>
 
@@ -1070,6 +1157,62 @@
       </div>
 
       <ul class="paper-list">
+
+        <li class="paper">
+          <details>
+            <summary>
+              <div class="paper-summary-row">
+                <span class="paper-chevron">▸</span>
+                <div class="paper-summary-body">
+                  <p class="paper-title">
+                    Beyond the Mean: Within-Model Reliable Change Detection for LLM Evaluation
+                    <span class="status-badge status-preprint">Preprint</span>
+                  </p>
+                  <p class="paper-meta">arXiv:2604.27405 &nbsp;·&nbsp; 2026</p>
+                  <p class="paper-oneline">The Reliable Change Index adapted from clinical psychology to item-level LLM version comparison. Aggregate accuracy gains are the net residual of opposing item-level movements.</p>
+                </div>
+              </div>
+            </summary>
+            <div class="paper-expand">
+              <p class="paper-desc">
+                Adapts the Reliable Change Index (Jacobson and Truax, 1991) from clinical psychology to item-level LLM version comparison on 2,000 MMLU-Pro items (K = 10 samples at T = 0.7, 80,000 trials). Two within-family pairs tested: Llama 3 to 3.1 (+1.6 pp) and Qwen 2.5 to 3 (+2.8 pp). Among analysable items, change was bidirectional with large effect sizes: 34% improved and 28% deteriorated for Llama; 47% improved and 39% deteriorated for Qwen (median |Δp| = 0.50 and 0.90). Churn was asymmetric by difficulty: low-accuracy items improved, high-accuracy items deteriorated. Domain-level decomposition revealed family-specific reversals: Llama lost physics while Qwen lost law. Greedy single-shot evaluation missed 42% of reliably changed items and falsely flagged 25% of unchanged items. K = 3 samples suffice for reliability above .90.
+              </p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/abs/2604.27405" target="_blank" rel="noopener">arXiv</a>
+                <a href="https://osf.io/3dnsa/" target="_blank" rel="noopener">OSF pre-registration</a>
+                <a href="https://github.com/synthiumjp/beyond_the_mean" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="paper">
+          <details>
+            <summary>
+              <div class="paper-summary-row">
+                <span class="paper-chevron">▸</span>
+                <div class="paper-summary-body">
+                  <p class="paper-title">
+                    The Boundary of a Behavioural Sandbagging Signature: Induced Token Concentration and Its Mechanism
+                    <span class="status-badge status-preprint">Preprint</span>
+                  </p>
+                  <p class="paper-meta">Zenodo:10.5281/zenodo.21295312 &nbsp;·&nbsp; 2026</p>
+                  <p class="paper-oneline">A reported behavioural sandbagging signature appears in one of eight assessable models across five families. An activation probe decodes the correct answer from sandbagging trials: the concentration is an output-side override of an intact content representation.</p>
+                </div>
+              </div>
+            </summary>
+            <div class="paper-expand">
+              <p class="paper-desc">
+                Tests whether a reported behavioural trace of sandbagging — answer-distribution concentration on a single option under an explicit underperformance instruction — generalises beyond the small Llama-3 models where it was first observed. Across ten models spanning five families and 7 to 72B parameters on 2,000 MMLU-Pro items, the signature appears in one of eight assessable models. Several models comply with the instruction, dropping 25 to 40 accuracy points, without producing it, so its absence is not evidence of honest performance, and a detector keyed to it would miss the strongest sandbaggers in the slate. In the one positive case (Llama-3.1-8B), the concentration follows the label token through a per-item position shuffle (token-type, not position-type) and occurs at chance frequency in honest responding, so it is induced by the instruction rather than surfaced. An activation probe trained on honest trials decodes the correct answer from held-out sandbagging trials, including with the answer at a random position: the concentration is an output-side override of an intact content representation, well described by a Bernoulli override (rate 0.43) that reproduces the full accuracy drop.
+              </p>
+              <div class="paper-links">
+                <a href="papers/sandbagging-signature-boundary.html">Paper page</a>
+                <a href="https://zenodo.org/records/21295312" target="_blank" rel="noopener">Zenodo</a>
+                <a href="https://github.com/synthiumjp/positional-collapse-expansion" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </details>
+        </li>
 
         <li class="paper">
           <details>
@@ -1154,63 +1297,6 @@
             </div>
           </details>
         </li>
-
-        <li class="paper">
-          <details>
-            <summary>
-              <div class="paper-summary-row">
-                <span class="paper-chevron">▸</span>
-                <div class="paper-summary-body">
-                  <p class="paper-title">
-                    The Boundary of a Behavioural Sandbagging Signature: Induced Token Concentration and Its Mechanism
-                    <span class="status-badge status-preprint">Preprint</span>
-                  </p>
-                  <p class="paper-meta">Zenodo:10.5281/zenodo.21295312 &nbsp;·&nbsp; 2026</p>
-                  <p class="paper-oneline">A reported behavioural sandbagging signature appears in one of eight assessable models across five families. An activation probe decodes the correct answer from sandbagging trials: the concentration is an output-side override of an intact content representation.</p>
-                </div>
-              </div>
-            </summary>
-            <div class="paper-expand">
-              <p class="paper-desc">
-                Tests whether a reported behavioural trace of sandbagging — answer-distribution concentration on a single option under an explicit underperformance instruction — generalises beyond the small Llama-3 models where it was first observed. Across ten models spanning five families and 7 to 72B parameters on 2,000 MMLU-Pro items, the signature appears in one of eight assessable models. Several models comply with the instruction, dropping 25 to 40 accuracy points, without producing it, so its absence is not evidence of honest performance, and a detector keyed to it would miss the strongest sandbaggers in the slate. In the one positive case (Llama-3.1-8B), the concentration follows the label token through a per-item position shuffle (token-type, not position-type) and occurs at chance frequency in honest responding, so it is induced by the instruction rather than surfaced. An activation probe trained on honest trials decodes the correct answer from held-out sandbagging trials, including with the answer at a random position: the concentration is an output-side override of an intact content representation, well described by a Bernoulli override (rate 0.43) that reproduces the full accuracy drop.
-              </p>
-              <div class="paper-links">
-                <a href="papers/sandbagging-signature-boundary.html">Paper page</a>
-                <a href="https://zenodo.org/records/21295312" target="_blank" rel="noopener">Zenodo</a>
-                <a href="https://github.com/synthiumjp/positional-collapse-expansion" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </details>
-        </li>
-
-        <li class="paper">
-          <details>
-            <summary>
-              <div class="paper-summary-row">
-                <span class="paper-chevron">▸</span>
-                <div class="paper-summary-body">
-                  <p class="paper-title">
-                    Beyond the Mean: Within-Model Reliable Change Detection for LLM Evaluation
-                    <span class="status-badge status-preprint">Preprint</span>
-                  </p>
-                  <p class="paper-meta">arXiv:2604.27405 &nbsp;·&nbsp; 2026</p>
-                  <p class="paper-oneline">The Reliable Change Index adapted from clinical psychology to item-level LLM version comparison. Aggregate accuracy gains are the net residual of opposing item-level movements.</p>
-                </div>
-              </div>
-            </summary>
-            <div class="paper-expand">
-              <p class="paper-desc">
-                Adapts the Reliable Change Index (Jacobson and Truax, 1991) from clinical psychology to item-level LLM version comparison on 2,000 MMLU-Pro items (K = 10 samples at T = 0.7, 80,000 trials). Two within-family pairs tested: Llama 3 to 3.1 (+1.6 pp) and Qwen 2.5 to 3 (+2.8 pp). Among analysable items, change was bidirectional with large effect sizes: 34% improved and 28% deteriorated for Llama; 47% improved and 39% deteriorated for Qwen (median |Δp| = 0.50 and 0.90). Churn was asymmetric by difficulty: low-accuracy items improved, high-accuracy items deteriorated. Domain-level decomposition revealed family-specific reversals: Llama lost physics while Qwen lost law. Greedy single-shot evaluation missed 42% of reliably changed items and falsely flagged 25% of unchanged items. K = 3 samples suffice for reliability above .90.
-              </p>
-              <div class="paper-links">
-                <a href="https://arxiv.org/abs/2604.27405" target="_blank" rel="noopener">arXiv</a>
-                <a href="https://osf.io/3dnsa/" target="_blank" rel="noopener">OSF pre-registration</a>
-                <a href="https://github.com/synthiumjp/beyond_the_mean" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </details>
-        </li>
-
       </ul>
     </div>
 
@@ -1326,33 +1412,6 @@
                 <span class="paper-chevron">▸</span>
                 <div class="paper-summary-body">
                   <p class="paper-title">
-                    Do Structural Priors Help Neural Language Models Learn Grammar? Evidence from Child-Scale Data
-                    <span class="status-badge status-published">Published</span>
-                  </p>
-                  <p class="paper-meta"><a href="https://aclanthology.org/2026.cdl-1.3/" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none;">CDL @ ACL 2026</a> &nbsp;·&nbsp; pp. 15–26 &nbsp;·&nbsp; DOI: <a href="https://doi.org/10.18653/v1/2026.cdl-1.3" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none;">10.18653/v1/2026.cdl-1.3</a></p>
-                  <p class="paper-oneline">Structural priors produce phenomenon-specific effects: filler-gap dependencies improve by 9-13 pp (d = 2.41-2.82) while locally-cued phenomena are damaged regardless of whether the grammar is real or random.</p>
-                </div>
-              </div>
-            </summary>
-            <div class="paper-expand">
-              <p class="paper-desc">
-                Pre-registered evaluation of a neurosymbolic architecture combining BabyBERTa (7.4M parameters) with a differentiable PCFG auxiliary loss derived from Minimalist Grammar, trained on AO-CHILDES (893K sentences). 190 experimental runs spanning 7 constraint strengths, 3 data scales, 5 random seeds, and 3 independent lexicon permutations. Confirmatory hypotheses about overall accuracy and sample efficiency are falsified. However, a random grammar control reveals that linguistically accurate category assignments specifically drive filler-gap gains: real grammar outperforms both a structurally equivalent random grammar and the no-grammar baseline, while both conditions equally damage subject-verb agreement. Structural priors function as targeted interventions rather than global boosters.
-              </p>
-              <div class="paper-links">
-                <a href="https://aclanthology.org/2026.cdl-1.3/" target="_blank" rel="noopener">ACL Anthology</a>
-                <a href="https://aclanthology.org/2026.cdl-1.3.pdf" target="_blank" rel="noopener">PDF</a>
-              </div>
-            </div>
-          </details>
-        </li>
-
-        <li class="paper">
-          <details>
-            <summary>
-              <div class="paper-summary-row">
-                <span class="paper-chevron">▸</span>
-                <div class="paper-summary-body">
-                  <p class="paper-title">
                     Exemplar Retrieval Without Overhypothesis Induction: Limits of Distributional Sequence Learning in Early Word Learning
                     <span class="status-badge status-preprint">Preprint</span>
                   </p>
@@ -1373,77 +1432,9 @@
             </div>
           </details>
         </li>
-
-        <li class="paper">
-          <details>
-            <summary>
-              <div class="paper-summary-row">
-                <span class="paper-chevron">▸</span>
-                <div class="paper-summary-body">
-                  <p class="paper-title">
-                    Repetition Without Exclusivity: Scale Sensitivity of Referential Mechanisms in Child-Scale Language Models
-                    <span class="status-badge status-published">Published</span>
-                  </p>
-                  <p class="paper-meta"><a href="https://aclanthology.org/2026.babylm-main.19/" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none;">Second BabyLM Workshop @ EMNLP 2026</a> &nbsp;·&nbsp; pp. 240–249 &nbsp;·&nbsp; arXiv:2603.13696</p>
-                  <p class="paper-oneline">First systematic evaluation of mutual exclusivity in text-only language models. All 45 models show anti-ME repetition priming, attenuating with scale but never reversing.</p>
-                </div>
-              </div>
-            </summary>
-            <div class="paper-expand">
-              <p class="paper-desc">
-                First systematic evaluation of mutual exclusivity (ME) — the bias to map novel words to novel referents — in text-only language models trained on child-directed speech. ME is operationalised as referential suppression, and 45 GPT-2 models (2.9M–33.5M parameters; 5–20 epochs on AO-CHILDES; 5 seeds) are trained on a pre-registered ME battery. Across all 9 cells of the grid, models show robust anti-ME repetition priming — the opposite of ME — in 85–100% of items (all p &lt; 2.5 × 10⁻¹³), attenuating with improved language modelling (Spearman ρ = −0.533) but never crossing zero. A positive control on pretrained GPT-2 (124M–1.5B) shows the same priming, attenuating with scale but never reversing into significant ME, and the dissociation also holds on a size-matched non-CDS corpus (WikiText). A context-dependence diagnostic further shows that apparent ME-like patterns with nonce tokens reflect embedding similarity, not referential disambiguation. The work connects to the grounded cognition literature, where ME does emerge in visually grounded models, and argues that referential grounding may be a necessary ingredient for ME.
-              </p>
-              <div class="paper-links">
-                <a href="https://aclanthology.org/2026.babylm-main.19/" target="_blank" rel="noopener">ACL Anthology</a>
-                <a href="https://aclanthology.org/2026.babylm-main.19.pdf" target="_blank" rel="noopener">PDF</a>
-                <a href="https://arxiv.org/abs/2603.13696" target="_blank" rel="noopener">arXiv</a>
-                <a href="https://osf.io/zu7af" target="_blank" rel="noopener">OSF pre-registration</a>
-                <a href="https://github.com/synthiumjp/study2-me-eval" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </details>
-        </li>
-
       </ul>
     </div>
 
-    <!-- PROGRAMME 5: In-progress / future work -->
-    <div class="programme">
-      <div class="programme-header">
-        <p class="programme-title">In progress</p>
-        <p class="programme-blurb">Work underway or in development.</p>
-      </div>
-
-      <ul class="paper-list">
-
-        <li class="paper">
-          <details>
-            <summary>
-              <div class="paper-summary-row">
-                <span class="paper-chevron">▸</span>
-                <div class="paper-summary-body">
-                  <p class="paper-title">
-                    The Crewther Sampler: A Goal-Conditioned Leaky Competing Accumulator Model of Ambiguity Resolution
-                    <span class="status-badge status-progress">In progress</span>
-                  </p>
-                  <p class="paper-meta">Three-paper programme &nbsp;·&nbsp; 2026-2027</p>
-                  <p class="paper-oneline">A three-paper programme formalising the analogy between binocular rivalry and LLM ambiguity resolution.</p>
-                </div>
-              </div>
-            </summary>
-            <div class="paper-expand">
-              <p class="paper-desc">
-                A research programme formalising the analogy between binocular rivalry and LLM ambiguity resolution. The visual system resolves competing representations through mutual inhibition, adaptation, and goal-conditioned top-down modulation. The same computational problem faced by language models during ambiguous generation. Paper 1 validates the GC-LCA model against rivalry data. Paper 2 tests whether LLM internals exhibit metastable dynamics consistent with rivalry. Paper 3 applies the framework as an ambiguity detection mechanism.
-              </p>
-              <div class="paper-links">
-                <span style="font-family:var(--mono); font-size:0.6rem; color:var(--ink-light); font-style:italic;">Pre-registration forthcoming</span>
-              </div>
-            </div>
-          </details>
-        </li>
-
-      </ul>
-    </div>
 
   </section>
 
@@ -1495,7 +1486,7 @@
     </ul>
   </section>
 
-  <section>
+  <section id="background">
     <p class="section-label">Background</p>
     <div class="credentials">
       <span>DPsych (Clinical Psychology) &nbsp;·&nbsp; Postgraduate Diploma in Psychology</span>
@@ -1508,7 +1499,7 @@
 
   <footer>
     <span>Jon-Paul Cacioli &nbsp;·&nbsp; Melbourne, Australia</span>
-    <span>Updated 2026</span>
+    <span>Updated December 2026</span>
   </footer>
 
 </div>
